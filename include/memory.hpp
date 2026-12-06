@@ -12,8 +12,8 @@
     * Every deallocation tries coalesing to prevent external fragmentation.
 */
 
-#ifndef __MEMORY_H
-#define __MEMORY_H
+#pragma once
+
 #include <sys/mman.h>
 #include <unistd.h>
 #include <stdexcept>
@@ -91,8 +91,8 @@ public:
     }
 
     //Memory Allocator function
-    void *allocate(size_t size) {
-        assert(size>0);
+    void *allocate(int64_t size) {
+        if(size<=0) return nullptr;
         size_t req = node_size + size + foot_size;
         req = (req+15)&(~15);
         size = req - node_size - foot_size;
@@ -176,5 +176,3 @@ public:
         return *this;
     }
 };
-
-#endif

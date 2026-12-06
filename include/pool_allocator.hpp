@@ -1,7 +1,7 @@
-#ifndef __POOL_ALLOCATOR_H
-#define __POOL_ALLOCATOR_H
+#pragma once
 
-#include "memory.h"
+#include "memory.hpp"
+#include <type_traits>
 
 template <typename T, size_t N>
 class pool_alloc {
@@ -60,5 +60,3 @@ public:
 
 };
 
-
-#endif

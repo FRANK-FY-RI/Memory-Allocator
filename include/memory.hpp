@@ -125,7 +125,7 @@ public:
 
     //Memory Deallocator function
     void deallocate(void *ptr) {
-        assert(ptr != nullptr);
+        if(ptr == nullptr) return;
         free_list_node *curr_chunk = (free_list_node*)((std::byte*)ptr-node_size);
         curr_chunk->next = head;
         head->prev = curr_chunk;
